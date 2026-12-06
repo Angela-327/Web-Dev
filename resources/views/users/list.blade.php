@@ -24,6 +24,9 @@
                         <td>{{  $users->username  }}</td>
                         <td>{{  $users->city  }}</td>
                         <td>{{  $users->zip  }}</td>
+                        <td>{{  $users->status->display_name  }}</td>
+                    </tr>
+                    
                 
                 @empty
                     <tr>

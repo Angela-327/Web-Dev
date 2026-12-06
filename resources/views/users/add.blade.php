@@ -42,6 +42,18 @@
                 Please provide a valid zip.
                 </div>
             </div>
+
+            <div class="col-12">
+                <label for="validationCustom05" class="form-label">Status</label>
+                <select class="form-select" aria-label="Default select example" name="status">
+                    <option selected></option>
+
+                    @foreach($statuses as $status)
+                        <option value="{{ $status->id }}"> {{ $status->display_name }} </option>
+                    @endforeach
+                </select>
+            </div>
+
             <div class="col-12">
                 <div class="form-check">
                 <input class="form-check-input" type="checkbox" value="" id="invalidCheck" required>

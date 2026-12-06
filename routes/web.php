@@ -32,7 +32,8 @@ Route::post('/calculate', [ComputeController::class, 'compute'])->name('calculat
 
 Route::post('/users/add', [UserController::class, 'addUser'])->name('add');
 Route::get('/users/all', [UserController::class, 'getAllUser'])->name('users.list');
-Route::get('/users', [UserController::class, 'index'])
+Route::get('/users', [UserController::class, 'index']);
+
 
 
 
