@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\MyBlog_User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -24,7 +25,7 @@ class UserController extends Controller
 
     public function getAllUser(){
         //$users = DB::table('user')->get();
-        $users = user::with('status')->get();
+        $users = User::with('status')->get();
 
         return view('users.list', compact('users'));
     }
@@ -32,6 +33,21 @@ class UserController extends Controller
     public function index(){
         $statuses = DB::table('statuses')->get();
         return view('users.add', compact('statuses'));
+    }
+
+        public function myBlogUser(Request $request){
+        DB::table('myblog_users')->insert([
+            'name' => $request->input('name'),
+            'email' => $request->input('email'),
+        ]);
+
+        return redirect()->route('myblog.users.list')->with('success', 'User saved');
+    }
+
+    public function myBlogAllUser(){
+        $users = MyBlog_User::withCount('blogs')->get();
+
+        return view('myblog.adduser', compact('users'));
     }
     
 }

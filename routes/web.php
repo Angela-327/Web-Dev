@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ComputeController;
 use App\Http\Controllers\CreateController;
+use App\Http\Controllers\MyBlogController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -35,10 +36,13 @@ Route::get('/users/all', [UserController::class, 'getAllUser'])->name('users.lis
 Route::get('/users', [UserController::class, 'index']);
 
 
+Route::get('/myblog/users', [UserController::class, 'myBlogAllUser'])->name('myblog.users.list');
+Route::post('/myblog/users', [UserController::class, 'myBlogUser'])->name('myblog.users.add');
 
 
-
-
+Route::get('/myblog/create', [MyBlogController::class, 'index'])->name('myblog_index');
+Route::post('/myblog/add', [MyBlogController::class, 'addBlog'])->name('myblog.blogs.add');
+Route::get('/myblog/blogs', [MyBlogController::class, 'getAllBlogs'])->name('myblog.blogs.list');
 
 
 
